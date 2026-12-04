@@ -26,6 +26,7 @@ Mọi chữ, ảnh, số điện thoại, Zalo… nằm trong **một file**: `s
     rồi điền `src` + `poster`. Video iPhone HDR (HLG) nên chuyển SDR trước bằng `avconvert` để màu không bị bạc.
   - **YouTube**: dán link vào `youtube`.
   `featured` phát ngay tại chỗ (nên là video ngang); video quay dọc đặt `orientation: 'portrait'`.
+  Mỗi video trong `clips` có `group` (Cưới hỏi, Giáo dục, Cộng đồng, Quảng bá…) để chia mục – nút lọc tự sinh theo `group`.
   Nút "Xem video dẫn chương trình" ở Hero tự hiện khi `featured` có nguồn.
 
 ## Form đặt lịch

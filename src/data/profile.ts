@@ -88,6 +88,11 @@ const img = {
     alt: 'MC Anh Tâm trong tà áo dài hồng dẫn Lễ thành hôn bên tháp bánh cưới và tường hoa',
     position: 'center 40%',
   },
+  weddingPortrait: {
+    src: '/images/events/dan-le-cuoi-ao-dai-do.webp',
+    alt: 'MC Anh Tâm trong tà áo dài đỏ cầm kịch bản, mỉm cười trước phông lễ cưới',
+    position: 'center 35%',
+  },
   launch: {
     src: '/images/events/le-ra-mat-trung-tam-van-hoa-quang-bi.webp',
     alt: 'MC Anh Tâm trong tà áo dài hồng tại Lễ ra mắt Trung tâm Văn hóa – Thể thao và Học tập cộng đồng xã Quảng Bị',
@@ -315,14 +320,17 @@ const content: Profile = {
       category: 'Giáo dục',
       image: img.graduation,
     },
-    { caption: 'Lễ phát động Cuộc thi Đại sứ Văn hóa đọc năm 2026', category: 'Giáo dục', image: img.readingAmbassador },
+    { caption: 'Dẫn lễ cưới', category: 'Cưới hỏi', image: img.weddingPortrait },
     { caption: 'Quảng bá cây cảnh nghệ thuật Quảng Bị', category: 'Quảng bá', image: img.bonsaiPortrait },
+    /* Ảnh thứ 11 trải ngang (xem wideLayout trong Events.tsx) – nên là ảnh ngang. */
+    { caption: 'Lễ phát động Cuộc thi Đại sứ Văn hóa đọc năm 2026', category: 'Giáo dục', image: img.readingAmbassador },
   ],
 
   /*
    * VIDEO – file MP4 đã nén trong public/videos (+ ảnh bìa trong public/images/videos), hoặc link YouTube.
    * Video gốc nằm trong raw-videos/ (không đưa lên web). Video quay dọc đặt orientation: 'portrait'.
    */
+  /* `group`: mục lọc ở phần Video (Cưới hỏi, Giáo dục, Cộng đồng, Quảng bá…) – thứ tự nút theo thứ tự xuất hiện. */
   videos: {
     heading: 'Khoảnh khắc qua ống kính',
     intro: 'Bấm vào video để xem phong thái dẫn chương trình của MC Anh Tâm trên sân khấu.',
@@ -340,21 +348,41 @@ const content: Profile = {
         position: 'center 41%',
         title: 'Lễ thành hôn',
         category: 'Cưới hỏi',
+        group: 'Cưới hỏi',
         orientation: 'portrait',
         duration: '1:23',
+      },
+      {
+        src: '/videos/le-cuoi-ao-dai-do.mp4',
+        poster: '/images/videos/le-cuoi-ao-dai-do.webp',
+        title: 'Dẫn lễ cưới ngoài trời',
+        category: 'Cưới hỏi',
+        group: 'Cưới hỏi',
+        orientation: 'portrait',
+        duration: '1:03',
       },
       {
         src: '/videos/ngay-hoi-dai-doan-ket.mp4',
         poster: '/images/videos/ngay-hoi-dai-doan-ket.webp',
         title: 'Ngày hội Đại đoàn kết toàn dân tộc – Thôn 5, xã Quảng Bị',
         category: 'Cộng đồng',
+        group: 'Cộng đồng',
         duration: '1:54',
+      },
+      {
+        src: '/videos/toa-dam-cong-an-xa-mttq.mp4',
+        poster: '/images/videos/toa-dam-cong-an-xa-mttq.webp',
+        title: 'Tọa đàm Công an xã và Ủy ban Mặt trận Tổ quốc Việt Nam xã',
+        category: 'Tọa đàm',
+        group: 'Cộng đồng',
+        duration: '0:18',
       },
       {
         src: '/videos/trang-ram-quang-bi-2026.mp4',
         poster: '/images/videos/trang-ram-quang-bi-2026.webp',
         title: 'Đêm hội Trăng rằm – xã Quảng Bị',
         category: 'Trung thu',
+        group: 'Cộng đồng',
         duration: '2:44',
       },
       {
@@ -363,14 +391,25 @@ const content: Profile = {
         position: 'center 68%',
         title: 'Hội thi chào mừng ngày Nhà giáo Việt Nam – Trường THCS Phú La',
         category: 'Giáo dục',
+        group: 'Giáo dục',
         orientation: 'portrait',
         duration: '1:40',
+      },
+      {
+        src: '/videos/lumina-academi-workshop-3d.mp4',
+        poster: '/images/videos/lumina-academi-workshop-3d.webp',
+        title: 'Workshop đào tạo 3D chuyên nghiệp – Học viện Lumina Academi, sinh viên Đại học Quốc gia Hà Nội',
+        category: 'Giáo dục',
+        group: 'Giáo dục',
+        orientation: 'portrait',
+        duration: '1:53',
       },
       {
         src: '/videos/cay-canh-nghe-thuat-quang-bi.mp4',
         poster: '/images/videos/cay-canh-nghe-thuat-quang-bi.webp',
         title: 'Đưa cây cảnh nghệ thuật Quảng Bị lên không gian số',
         category: 'Quảng bá địa phương',
+        group: 'Quảng bá',
         duration: '0:33',
       },
       {
@@ -379,6 +418,7 @@ const content: Profile = {
         position: 'center 40%',
         title: 'Hậu trường ghi hình tại nhà xưởng',
         category: 'Hậu trường',
+        group: 'Quảng bá',
         orientation: 'portrait',
         duration: '0:11',
       },

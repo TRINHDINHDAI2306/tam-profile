@@ -4,6 +4,7 @@ import { vn } from '@/lib/typography';
 import { Section } from '@/components/common/Section';
 import { SmartImage } from '@/components/common/SmartImage';
 import { Lightbox } from '@/components/common/Lightbox';
+import { FilterChips } from '@/components/common/FilterChips';
 import styles from './Events.module.css';
 
 type Filter = string;
@@ -41,19 +42,7 @@ export function Events() {
         </>
       }
     >
-      <div className={styles.chips} role="tablist" aria-label="Lọc theo loại sự kiện">
-        {filters.map((f) => (
-          <button
-            key={f}
-            role="tab"
-            aria-selected={filter === f}
-            className={`${styles.chip} ${filter === f ? styles.chipActive : ''}`}
-            onClick={() => setFilter(f)}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+      <FilterChips options={filters} value={filter} onChange={setFilter} label="Lọc theo loại sự kiện" />
 
       <ul className={styles.grid}>
         {shown.map((e, i) => (

@@ -94,7 +94,10 @@ export interface VideoItem {
   src?: string;
   youtube?: string;
   title: string;
+  /** Nhãn nhỏ hiện trên thẻ video, ví dụ 'Trung thu'. */
   category: string;
+  /** Mục để lọc ở phần Video, ví dụ 'Cưới hỏi'. Bỏ trống thì dùng `category`. */
+  group?: string;
   /** 'landscape' = ngang 16:9 (mặc định) · 'portrait' = dọc 9:16 (quay dọc, Shorts, TikTok/Reels). */
   orientation?: 'landscape' | 'portrait';
   /** Ảnh bìa (ví dụ '/images/videos/...webp'); bỏ trống thì dùng ảnh bìa YouTube (nếu có). */
