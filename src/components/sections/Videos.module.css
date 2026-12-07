@@ -64,6 +64,27 @@
   color: var(--c-muted);
 }
 
+/* Nút quay lại khi đang xem album */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 24px;
+  padding: 0 18px 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+}
+
+.back span {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--c-rose-deep);
+}
+
 /* Thẻ 16:9: điện thoại thấy 1 thẻ + mép thẻ sau để gợi ý vuốt (chiều rộng theo .snap-row) */
 .row {
   align-items: start;
@@ -82,6 +103,11 @@
     overflow: visible;
     margin-inline: 0;
     padding-inline: 0;
+  }
+
+  /* Chỉ có thẻ album: 2 cột cho thẻ to, đều hàng */
+  .albumsOnly {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .hint {

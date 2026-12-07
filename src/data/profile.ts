@@ -330,7 +330,11 @@ const content: Profile = {
    * VIDEO – file MP4 đã nén trong public/videos (+ ảnh bìa trong public/images/videos), hoặc link YouTube.
    * Video gốc nằm trong raw-videos/ (không đưa lên web). Video quay dọc đặt orientation: 'portrait'.
    */
-  /* `group`: mục lọc ở phần Video (Cưới hỏi, Giáo dục, Cộng đồng, Quảng bá…) – thứ tự nút theo thứ tự xuất hiện. */
+  /*
+   * `album`: các video cùng album gộp thành 1 thẻ (Cưới hỏi, Cộng đồng, Giáo dục, Quảng bá…),
+   * bấm thẻ mới hiện từng video. Thứ tự thẻ album theo thứ tự video xuất hiện bên dưới.
+   * Video không có `album` hiện thành thẻ riêng (lọc theo `group` nếu có).
+   */
   videos: {
     heading: 'Khoảnh khắc qua ống kính',
     intro: 'Bấm vào video để xem phong thái dẫn chương trình của MC Anh Tâm trên sân khấu.',
@@ -348,7 +352,7 @@ const content: Profile = {
         position: 'center 41%',
         title: 'Lễ thành hôn',
         category: 'Cưới hỏi',
-        group: 'Cưới hỏi',
+        album: 'Cưới hỏi',
         orientation: 'portrait',
         duration: '1:23',
       },
@@ -357,7 +361,7 @@ const content: Profile = {
         poster: '/images/videos/le-cuoi-ao-dai-do.webp',
         title: 'Dẫn lễ cưới ngoài trời',
         category: 'Cưới hỏi',
-        group: 'Cưới hỏi',
+        album: 'Cưới hỏi',
         orientation: 'portrait',
         duration: '1:03',
       },
@@ -366,7 +370,7 @@ const content: Profile = {
         poster: '/images/videos/ngay-hoi-dai-doan-ket.webp',
         title: 'Ngày hội Đại đoàn kết toàn dân tộc – Thôn 5, xã Quảng Bị',
         category: 'Cộng đồng',
-        group: 'Cộng đồng',
+        album: 'Cộng đồng',
         duration: '1:54',
       },
       {
@@ -374,7 +378,7 @@ const content: Profile = {
         poster: '/images/videos/toa-dam-cong-an-xa-mttq.webp',
         title: 'Tọa đàm Công an xã và Ủy ban Mặt trận Tổ quốc Việt Nam xã',
         category: 'Tọa đàm',
-        group: 'Cộng đồng',
+        album: 'Cộng đồng',
         duration: '0:18',
       },
       {
@@ -382,7 +386,7 @@ const content: Profile = {
         poster: '/images/videos/trang-ram-quang-bi-2026.webp',
         title: 'Đêm hội Trăng rằm – xã Quảng Bị',
         category: 'Trung thu',
-        group: 'Cộng đồng',
+        album: 'Cộng đồng',
         duration: '2:44',
       },
       {
@@ -391,7 +395,7 @@ const content: Profile = {
         position: 'center 68%',
         title: 'Hội thi chào mừng ngày Nhà giáo Việt Nam – Trường THCS Phú La',
         category: 'Giáo dục',
-        group: 'Giáo dục',
+        album: 'Giáo dục',
         orientation: 'portrait',
         duration: '1:40',
       },
@@ -400,16 +404,25 @@ const content: Profile = {
         poster: '/images/videos/lumina-academi-workshop-3d.webp',
         title: 'Workshop đào tạo 3D chuyên nghiệp – Học viện Lumina Academi, sinh viên Đại học Quốc gia Hà Nội',
         category: 'Giáo dục',
-        group: 'Giáo dục',
+        album: 'Giáo dục',
         orientation: 'portrait',
         duration: '1:53',
+      },
+      {
+        src: '/videos/lumina-academi-workshop-3d-2.mp4',
+        poster: '/images/videos/lumina-academi-workshop-3d-2.webp',
+        title: 'Workshop đào tạo 3D chuyên nghiệp – Học viện Lumina Academi (phần 2)',
+        category: 'Giáo dục',
+        album: 'Giáo dục',
+        orientation: 'portrait',
+        duration: '1:02',
       },
       {
         src: '/videos/cay-canh-nghe-thuat-quang-bi.mp4',
         poster: '/images/videos/cay-canh-nghe-thuat-quang-bi.webp',
         title: 'Đưa cây cảnh nghệ thuật Quảng Bị lên không gian số',
         category: 'Quảng bá địa phương',
-        group: 'Quảng bá',
+        album: 'Quảng bá',
         duration: '0:33',
       },
       {
@@ -418,7 +431,7 @@ const content: Profile = {
         position: 'center 40%',
         title: 'Hậu trường ghi hình tại nhà xưởng',
         category: 'Hậu trường',
-        group: 'Quảng bá',
+        album: 'Quảng bá',
         orientation: 'portrait',
         duration: '0:11',
       },
