@@ -88,10 +88,19 @@ const img = {
     alt: 'MC Anh Tâm trong tà áo dài hồng dẫn Lễ thành hôn bên tháp bánh cưới và tường hoa',
     position: 'center 40%',
   },
+  goldenBell: {
+    src: '/images/events/hoi-thi-rung-chuong-vang.webp',
+    alt: 'MC Anh Tâm trong tà áo dài xanh chụp ảnh lưu niệm cùng các thí sinh Hội thi Rung chuông vàng',
+    position: 'right center',
+  },
+  tetReunion: {
+    src: '/images/events/tet-sum-vay-kien-hung.webp',
+    alt: 'MC Anh Tâm trong tà áo dài hồng trên sân khấu chương trình Tết Sum Vầy phường Kiến Hưng',
+  },
   weddingPortrait: {
-    src: '/images/events/dan-le-cuoi-ao-dai-do.webp',
-    alt: 'MC Anh Tâm trong tà áo dài đỏ cầm kịch bản, mỉm cười trước phông lễ cưới',
-    position: 'center 35%',
+    src: '/images/events/le-cuoi-ao-dai-do-phong-hoa.webp',
+    alt: 'MC Anh Tâm trong tà áo dài đỏ đứng cạnh phông hoa lễ cưới',
+    position: 'center 40%',
   },
   launch: {
     src: '/images/events/le-ra-mat-trung-tam-van-hoa-quang-bi.webp',
@@ -323,6 +332,8 @@ const content: Profile = {
     { caption: 'Dẫn lễ cưới', category: 'Cưới hỏi', image: img.weddingPortrait },
     { caption: 'Quảng bá cây cảnh nghệ thuật Quảng Bị', category: 'Quảng bá', image: img.bonsaiPortrait },
     /* Ảnh thứ 11 trải ngang (xem wideLayout trong Events.tsx) – nên là ảnh ngang. */
+    { caption: 'Hội thi Rung chuông vàng', category: 'Giáo dục', image: img.goldenBell },
+    { caption: 'Chương trình Tết Sum Vầy – phường Kiến Hưng', category: 'Cộng đồng', image: img.tetReunion },
     { caption: 'Lễ phát động Cuộc thi Đại sứ Văn hóa đọc năm 2026', category: 'Giáo dục', image: img.readingAmbassador },
   ],
 
@@ -331,7 +342,7 @@ const content: Profile = {
    * Video gốc nằm trong raw-videos/ (không đưa lên web). Video quay dọc đặt orientation: 'portrait'.
    */
   /*
-   * `album`: các video cùng album gộp thành 1 thẻ (Cưới hỏi, Cộng đồng, Giáo dục, Quảng bá…),
+   * `album`: các video cùng album gộp thành 1 thẻ (Cưới hỏi, Workshop – Hội thi, Cộng đồng, Quảng bá…),
    * bấm thẻ mới hiện từng video. Thứ tự thẻ album theo thứ tự video xuất hiện bên dưới.
    * Video không có `album` hiện thành thẻ riêng (lọc theo `group` nếu có).
    */
@@ -347,14 +358,14 @@ const content: Profile = {
     },
     clips: [
       {
-        src: '/videos/le-thanh-hon-20-09.mp4',
-        poster: '/images/videos/le-thanh-hon-20-09.webp',
-        position: 'center 41%',
-        title: 'Lễ thành hôn',
+        src: '/videos/le-vu-quy.mp4',
+        poster: '/images/videos/le-vu-quy.webp',
+        position: 'center 45%',
+        title: 'Dẫn lễ vu quy',
         category: 'Cưới hỏi',
         album: 'Cưới hỏi',
         orientation: 'portrait',
-        duration: '1:23',
+        duration: '0:57',
       },
       {
         src: '/videos/le-cuoi-ao-dai-do.mp4',
@@ -364,6 +375,34 @@ const content: Profile = {
         album: 'Cưới hỏi',
         orientation: 'portrait',
         duration: '1:03',
+      },
+      {
+        src: '/videos/lumina-academi-workshop-3d.mp4',
+        poster: '/images/videos/lumina-academi-workshop-3d.webp',
+        title: 'Workshop đào tạo 3D chuyên nghiệp – Học viện Lumina Academi, sinh viên Đại học Quốc gia Hà Nội',
+        category: 'Workshop',
+        album: 'Workshop, Hội thi',
+        orientation: 'portrait',
+        duration: '1:53',
+      },
+      {
+        src: '/videos/lumina-academi-workshop-3d-2.mp4',
+        poster: '/images/videos/lumina-academi-workshop-3d-2.webp',
+        title: 'Workshop đào tạo 3D chuyên nghiệp – Học viện Lumina Academi (phần 2)',
+        category: 'Workshop',
+        album: 'Workshop, Hội thi',
+        orientation: 'portrait',
+        duration: '1:02',
+      },
+      {
+        src: '/videos/hoi-thi-thcs-phu-la.mp4',
+        poster: '/images/videos/hoi-thi-thcs-phu-la.webp',
+        position: 'center 68%',
+        title: 'Hội thi chào mừng ngày Nhà giáo Việt Nam – Trường THCS Phú La',
+        category: 'Hội thi',
+        album: 'Workshop, Hội thi',
+        orientation: 'portrait',
+        duration: '1:40',
       },
       {
         src: '/videos/ngay-hoi-dai-doan-ket.mp4',
@@ -388,34 +427,6 @@ const content: Profile = {
         category: 'Trung thu',
         album: 'Cộng đồng',
         duration: '2:44',
-      },
-      {
-        src: '/videos/hoi-thi-thcs-phu-la.mp4',
-        poster: '/images/videos/hoi-thi-thcs-phu-la.webp',
-        position: 'center 68%',
-        title: 'Hội thi chào mừng ngày Nhà giáo Việt Nam – Trường THCS Phú La',
-        category: 'Giáo dục',
-        album: 'Giáo dục',
-        orientation: 'portrait',
-        duration: '1:40',
-      },
-      {
-        src: '/videos/lumina-academi-workshop-3d.mp4',
-        poster: '/images/videos/lumina-academi-workshop-3d.webp',
-        title: 'Workshop đào tạo 3D chuyên nghiệp – Học viện Lumina Academi, sinh viên Đại học Quốc gia Hà Nội',
-        category: 'Giáo dục',
-        album: 'Giáo dục',
-        orientation: 'portrait',
-        duration: '1:53',
-      },
-      {
-        src: '/videos/lumina-academi-workshop-3d-2.mp4',
-        poster: '/images/videos/lumina-academi-workshop-3d-2.webp',
-        title: 'Workshop đào tạo 3D chuyên nghiệp – Học viện Lumina Academi (phần 2)',
-        category: 'Giáo dục',
-        album: 'Giáo dục',
-        orientation: 'portrait',
-        duration: '1:02',
       },
       {
         src: '/videos/cay-canh-nghe-thuat-quang-bi.mp4',

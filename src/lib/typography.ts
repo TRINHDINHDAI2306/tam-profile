@@ -21,7 +21,7 @@ const NAMES = [
   'tân sinh viên', 'Khóa 75', 'Trung tâm Văn hóa', 'Thể thao', 'Học tập cộng đồng', 'Phú La', 'Trăng rằm', 'cây cảnh',
   'Lễ ra mắt', 'Nhà giáo Việt Nam', 'Anh Thảo Group', 'Lễ khai trương',
   'Phụ nữ Việt Nam', 'Đại sứ Văn hóa đọc', 'Văn hóa đọc', 'Lễ phát động', 'Lễ thành hôn', 'Kết nối thịnh vượng',
-  'Vững bước tương lai', 'Đêm hội', 'nhà xưởng', 'ghi hình', 'Lumina Academi', 'Đại học Quốc gia Hà Nội',
+  'Vững bước tương lai', 'Đêm hội', 'nhà xưởng', 'ghi hình', 'Lumina Academi', 'Rung chuông vàng', 'Tết Sum Vầy', 'Kiến Hưng', 'Đại học Quốc gia Hà Nội',
   'Quốc gia Hà Nội', 'Công an xã', 'Mặt trận Tổ quốc', 'lễ cưới',
 ];
 
