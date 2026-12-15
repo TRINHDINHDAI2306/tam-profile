@@ -96,7 +96,7 @@ export const vn = (text: string) => glue(text, FULL);
 export const vnLight = (text: string) => glue(text, LIGHT);
 
 /** Các khoá không phải văn bản hiển thị (đường dẫn, mã, số liên hệ) – giữ nguyên. */
-const SKIP_KEYS = new Set(['src', 'url', 'href', 'id', 'position', 'phone', 'zalo', 'email', 'bookingType', 'monogram', 'youtube', 'poster', 'orientation', 'duration']);
+const SKIP_KEYS = new Set(['src', 'url', 'href', 'id', 'position', 'phone', 'zalo', 'email', 'bookingType', 'monogram', 'youtube', 'poster', 'orientation', 'duration', 'licenseUrl', 'source']);
 
 /** Đoạn mô tả nằm trong thẻ hẹp (trụ cột, không gian sự kiện, phong cách, giá trị). */
 const LIGHT_KEYS = new Set(['description']);

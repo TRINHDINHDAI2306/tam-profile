@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/nhac", "destination": "/nhac/index.html" }]
+}

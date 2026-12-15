@@ -1,0 +1,474 @@
+.section {
+  padding: 28px 14px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 12px;
+}
+
+.head {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  padding-inline: 6px;
+  text-align: center;
+}
+
+.heading {
+  margin-top: 6px;
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.desc {
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+}
+
+.grid {
+  display: grid;
+  gap: 22px;
+}
+
+/* Bài đã chọn */
+.chosen {
+  align-self: start;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--c-line);
+  background: var(--c-bg);
+}
+
+.chosenHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.chosenTitle {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.clear {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--c-rose-deep);
+}
+
+.groups {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.groupTitle {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-rose-deep);
+}
+
+.items {
+  display: grid;
+  margin-top: 4px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-left: 2px;
+}
+
+.item + .item {
+  border-top: 1px dashed var(--c-line);
+}
+
+.itemHeart {
+  width: 14px;
+  height: 14px;
+  color: var(--c-rose);
+}
+
+.itemTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-plum);
+  overflow-wrap: anywhere;
+}
+
+.itemArtist {
+  color: var(--c-muted);
+}
+
+.itemRemove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--c-muted);
+}
+
+.itemRemove svg {
+  width: 16px;
+  height: 16px;
+}
+
+.itemRemove:hover {
+  color: var(--c-rose-deep);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 24px 8px 12px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  color: var(--c-rose);
+}
+
+/* Form */
+.form {
+  display: grid;
+  gap: 18px;
+  padding-inline: 2px;
+}
+
+.row2 {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.label {
+  padding: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-plum);
+}
+
+.req {
+  color: var(--c-rose-deep);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  background-color: var(--c-bg);
+  font: inherit;
+  /* 16px để iPhone không tự phóng to khi chạm vào ô nhập */
+  font-size: 16px;
+  color: var(--c-plum);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::placeholder,
+.placeholder {
+  color: var(--c-muted);
+}
+
+.placeholder option {
+  color: var(--c-plum);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--c-rose);
+  background-color: var(--c-surface);
+  box-shadow: 0 0 0 4px var(--c-rose-soft);
+}
+
+.invalid {
+  border-color: var(--c-rose-deep);
+  background-color: var(--c-surface);
+}
+
+.error {
+  font-size: var(--fs-xs);
+  color: var(--c-rose-deep);
+}
+
+.date {
+  display: block;
+  text-align: left;
+}
+
+.date::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.select {
+  padding-right: 38px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4536b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.textarea {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+/* Link YouTube – điện thoại: mỗi link là 1 khung; ≥640px: bảng 1 hàng có tiêu đề cột */
+.rowsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.add {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--c-gold-soft);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--c-rose-deep);
+}
+
+.add::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.addIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.tableHead {
+  display: none;
+}
+
+.requests {
+  display: grid;
+  gap: 10px;
+}
+
+.request {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  grid-template-areas:
+    'url url remove'
+    'stage stage stage'
+    'from to to';
+  gap: 6px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+}
+
+.request .input {
+  background-color: var(--c-bg);
+}
+
+.request .select {
+  grid-area: stage;
+}
+
+.url {
+  grid-area: url;
+}
+
+.from {
+  grid-area: from;
+}
+
+.to {
+  grid-area: to;
+}
+
+.removeReq {
+  grid-area: remove;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--c-muted);
+}
+
+.removeReq svg {
+  width: 16px;
+  height: 16px;
+}
+
+.removeReq:hover {
+  color: var(--c-rose-deep);
+}
+
+/* Nút */
+.actions {
+  display: grid;
+  gap: 10px;
+}
+
+.send,
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  transition: transform 0.2s var(--ease), background 0.2s;
+}
+
+.send {
+  border: 0;
+  background: var(--c-plum);
+  color: var(--c-surface);
+  box-shadow: 0 12px 28px rgba(59, 31, 43, 0.22);
+}
+
+.send:hover {
+  background: var(--c-rose-deep);
+}
+
+.copy {
+  border: 1px solid var(--c-gold-soft);
+  background: var(--c-bg);
+  font-size: var(--fs-sm);
+  color: var(--c-rose-deep);
+}
+
+.copy:hover {
+  background: var(--c-rose-soft);
+}
+
+.send:active,
+.copy:active {
+  transform: scale(0.98);
+}
+
+.send svg,
+.copy svg {
+  width: 18px;
+  height: 18px;
+}
+
+.note {
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
+@media (min-width: 640px) {
+  .section {
+    padding: 36px 28px 28px;
+  }
+
+  .heading {
+    font-size: 2.1rem;
+  }
+
+  .row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tableHead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.7fr) 44px;
+    gap: 6px;
+    padding-inline: 4px;
+    font-size: 0.72rem;
+    color: var(--c-muted);
+  }
+
+  .requests {
+    gap: 6px;
+  }
+
+  .request {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.7fr) 44px;
+    grid-template-areas: 'url stage from to remove';
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .actions {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 48px 44px 40px;
+  }
+
+  .heading {
+    font-size: 2.4rem;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 40px;
+  }
+
+  .chosen {
+    position: sticky;
+    top: 20px;
+    padding: 20px 22px;
+  }
+}

@@ -1,0 +1,136 @@
+.backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+  padding: 12px 12px calc(12px + var(--safe-bottom));
+  background: rgba(59, 31, 43, 0.5);
+  animation: fade 0.2s ease;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100dvh - 24px);
+  padding: 22px 18px 18px;
+  overflow: auto;
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-lg);
+  animation: rise 0.3s var(--ease);
+}
+
+.title {
+  font-size: 1.3rem;
+}
+
+.text {
+  font-size: var(--fs-sm);
+}
+
+.preview {
+  max-height: 40vh;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--c-bg);
+  border: 1px solid var(--c-line);
+  font-family: var(--f-sans);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--c-plum);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.card:focus {
+  outline: none;
+}
+
+/* Điện thoại: nút Mở Zalo rộng hết hàng ở trên, các nút phụ chia đôi bên dưới */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions > * {
+  flex: 1 1 0;
+  white-space: nowrap;
+}
+
+.ghost,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.ghost {
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  color: var(--c-rose-deep);
+}
+
+.primary {
+  order: -1;
+  flex-basis: 100%;
+  min-height: 52px;
+  background: var(--grad-rose);
+  color: var(--c-surface);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 640px) {
+  .backdrop {
+    place-items: center;
+  }
+
+  .card {
+    padding: 28px 28px 24px;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+
+  .actions > * {
+    flex: 0 0 auto;
+  }
+
+  .primary {
+    order: 0;
+    flex-basis: auto;
+    padding: 0 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .card {
+    animation: none;
+  }
+}

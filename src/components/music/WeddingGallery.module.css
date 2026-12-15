@@ -1,0 +1,125 @@
+.band {
+  display: grid;
+  gap: 20px;
+  padding: 26px 0 22px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--c-plum);
+  color: var(--c-bg);
+}
+
+.text {
+  padding-inline: 22px;
+}
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.heading {
+  margin-top: 10px;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--c-surface);
+}
+
+.body {
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--c-rose-soft);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-rose-deep);
+  transition: transform 0.2s var(--ease);
+}
+
+.cta:active {
+  transform: scale(0.97);
+}
+
+.ctaIcon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Điện thoại: vuốt ngang · máy tính: 3 ảnh xếp cạnh nhau */
+.photos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: 10px;
+  padding: 0 22px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 22px;
+  scrollbar-width: none;
+}
+
+.photos::-webkit-scrollbar {
+  display: none;
+}
+
+.photo {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  scroll-snap-align: start;
+  background: var(--c-rose-deep);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 640px) {
+  .photos {
+    grid-auto-columns: 40%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .band {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 36px;
+    padding: 40px;
+  }
+
+  .text {
+    padding: 0;
+  }
+
+  .heading {
+    font-size: 2rem;
+  }
+
+  .photos {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0;
+    overflow: visible;
+  }
+
+  .photo:nth-child(2) {
+    transform: translateY(18px);
+  }
+}

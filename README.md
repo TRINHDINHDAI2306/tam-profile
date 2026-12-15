@@ -30,6 +30,29 @@ Mọi chữ, ảnh, số điện thoại, Zalo… nằm trong **một file**: `s
   bấm vào mới hiện các video trong album. Thêm album mới chỉ cần ghi tên mới vào `album`.
   Nút "Xem video dẫn chương trình" ở Hero tự hiện khi `featured` có nguồn.
 
+## Trang nghe thử nhạc cưới – `/nhac/`
+
+Trang riêng (cùng tên miền) để khách nghe thử nhạc theo từng nghi thức cưới, thả tim bài ưng ý và gửi danh sách qua Zalo
+(cùng cách với form đặt lịch). Mã nguồn: `nhac/index.html` → `src/music.tsx` → `src/components/music/`.
+Ảnh bìa trình phát: `public/images/music/` (cắt từ ảnh Lễ thành hôn).
+
+Nhạc mẫu hiện có là bản thu không lời **phạm vi công cộng / Creative Commons** lấy từ Wikimedia Commons
+(Kevin MacLeod, Chopin, Debussy, Bach…). Nguồn và giấy phép từng bài hiện ở mục "Nguồn bản thu" cuối trang – bắt buộc giữ
+khi dùng nhạc CC BY / CC BY-SA. Không đưa file nhạc có bản quyền (nhạc Việt/nhạc pop) vào `public/music/` nếu chưa có quyền sử dụng.
+
+Bài hát Việt / quốc tế phát bằng **video YouTube chính thức** (nhúng qua YouTube IFrame API, không tải file về):
+khai báo trong `YOUTUBE` – `'<khoa>': { title, artist, tag: VIET | INTL, youtube: '<ID video>', duration }`.
+ID là phần sau `watch?v=` của video trên kênh chính chủ ca sĩ / hãng đĩa; mở thử `https://www.youtube.com/embed/<ID>` –
+nếu báo "Video không khả dụng" thì video đó bị chặn nhúng, chọn video khác. Bài YouTube cần mạng khi nghe.
+
+Thêm / đổi nhạc (`src/data/profile.ts`):
+1. Chuyển file sang mp3 và cân bằng âm lượng, đặt tên không dấu vào `public/music/<khoa>.mp3`:
+   `ffmpeg -i bai-goc.ogg -vn -map_metadata -1 -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 44100 -ac 2 -b:a 128k public/music/<khoa>.mp3`
+2. Khai báo bài trong `MUSIC` (tên, tác giả, `tag` để lọc: Piano / Hòa tấu / Violin / Jazz…, `credit` nếu là nhạc giấy phép mở).
+3. Ghi thời lượng vào `DURATIONS` (`'<khoa>': '3:12'`) – **bài không có trong `DURATIONS` sẽ không hiện** (tránh hiện bài chưa có file).
+4. Xếp bài vào nghi thức: `tracks: pick('trao-nhan', 'nocturne-op9-2', '<khoa>')` – dùng được cả khóa trong `MUSIC` lẫn `YOUTUBE`.
+   Một bài dùng ở nhiều nghi thức không tốn thêm file.
+
 ## Form đặt lịch
 
 Khách điền 2 bước rồi bấm **Gửi qua Zalo**: nội dung đặt lịch được sao chép sẵn và Zalo mở khung chat với MC – khách dán và gửi. Không cần máy chủ hay cấu hình – xem `docs/06-BOOKING-FORM.md`.

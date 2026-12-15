@@ -137,6 +137,69 @@ export interface Contact {
   };
 }
 
+/**
+ * Trang nghe thử nhạc cưới (/nhac/).
+ * File nhạc đặt trong public/music/ (mp3), điền `src: '/music/...'`.
+ */
+/** Nguồn bản thu – bắt buộc với nhạc giấy phép mở (CC BY / CC BY-SA): ghi tác giả, giấy phép, link gốc. */
+export interface MusicCredit {
+  /** Tác giả bản thu / người phối. */
+  author: string;
+  /** Tên giấy phép, ví dụ 'CC BY 3.0', 'Phạm vi công cộng'. */
+  license: string;
+  licenseUrl?: string;
+  /** Trang gốc của file (Wikimedia Commons…). */
+  source: string;
+}
+
+export interface MusicTrack {
+  /** Mã bài, không trùng nhau – dùng để lưu bài khách đã thả tim. */
+  id: string;
+  title: string;
+  /** Đường dẫn file nhạc, ví dụ '/music/canon-in-d.mp3' ('' nếu phát từ YouTube). */
+  src: string;
+  /** Mã video YouTube chính thức (11 ký tự) – bài có bản quyền chỉ phát qua trình phát nhúng của YouTube. */
+  youtube?: string;
+  /** Tác giả / bản phối, ví dụ 'Pachelbel'. */
+  artist?: string;
+  /** Nhóm lọc trong thư mục, ví dụ 'Piano', 'Hòa tấu', 'Violin'. */
+  tag?: string;
+  /** Thời lượng hiển thị trước khi phát, ví dụ '3:12'. */
+  duration?: string;
+  credit?: MusicCredit;
+}
+
+/** Một nghi thức trong lễ cưới = một thư mục nhạc. */
+export interface MusicCeremony {
+  id: string;
+  title: string;
+  description: string;
+  tracks: MusicTrack[];
+  /** Ảnh bìa riêng trên trình phát (bỏ trống thì dùng ảnh bìa chung). */
+  cover?: ImageAsset;
+}
+
+export interface MusicPage {
+  /** Nhãn nhỏ phía trên tiêu đề. */
+  eyebrow: string;
+  heading: string;
+  /** Phần tiêu đề in nghiêng, tô màu nhấn. */
+  highlight: string;
+  intro: string;
+  /** Ảnh lớn ở phần đầu trang. */
+  heroImage: ImageAsset;
+  /** Ảnh bìa chung trên trình phát. */
+  cover: ImageAsset;
+  /** Nhạc phát lúc đón khách: bài có sẵn để nghe thử + ô cho khách tự ghi bài muốn phát. */
+  welcome: MusicCeremony;
+  /** Các nghi thức theo đúng thứ tự diễn ra trong lễ cưới. */
+  ceremonies: MusicCeremony[];
+  /** Dải ảnh MC dẫn lễ cưới + nút đặt lịch. */
+  gallery: { label: string; heading: string; text: string; images: ImageAsset[]; cta: { label: string; href: string } };
+  /** Ghi chú ở mục nguồn bản thu. */
+  creditsNote: string;
+}
+
 export interface Profile {
   brand: { monogram: string; name: string; tagline: string };
   nav: NavItem[];
@@ -152,4 +215,6 @@ export interface Profile {
   videos: { heading: string; intro: string; featured: VideoItem; clips: VideoItem[] };
   contact: Contact;
   socials: SocialLink[];
+  /** Trang nghe thử nhạc cưới (/nhac/). */
+  music: MusicPage;
 }
