@@ -616,18 +616,14 @@ const content: Profile = {
       'Chọn từng nghi thức bên dưới để nghe thử và thả tim ♥ những bản nhạc bạn ưng ý. Chọn xong, điền phiếu ở cuối trang để gửi danh sách qua Zalo cho MC Anh Tâm.',
     heroImage: img.wedding,
     cover: {
-      src: '/images/music/tuong-hoa-trang.webp',
-      alt: 'Tường hoa trắng và hồng đào trong lễ cưới do MC Anh Tâm dẫn',
+      src: '/images/music/bo-hoa-cuoi.webp',
+      alt: 'Bó hoa cưới hồng trắng thắt nơ ren',
     },
     welcome: {
       id: 'don-khach',
       title: 'Nhạc đón khách',
       description:
         'Nhạc phát trong lúc đón khách. Nghe thử các bản có sẵn, hoặc ghi tên bài / dán link YouTube những bài bạn muốn vào ô bên dưới.',
-      cover: {
-        src: '/images/music/tuong-hoa-tim.webp',
-        alt: 'Tường hoa tím và trắng trong lễ cưới do MC Anh Tâm dẫn',
-      },
       tracks: pick('don-khach', 'co-em-la-nha', 'yeu-em-hon-moi-ngay', 'lover', 'eine-kleine-nachtmusik', 'divertimento-k131', 'valse-op64-3', 'parisian', 'radio-martini', 'dances-and-dames', 'valse-op69-1', 'bathed-in-the-light', 'carefree'),
     },
     ceremonies: [

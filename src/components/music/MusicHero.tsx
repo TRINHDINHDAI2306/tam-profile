@@ -10,14 +10,16 @@ interface Props {
   highlight: string;
   intro: string;
   image: ImageAsset;
+  /** Nút chính – nhảy xuống danh mục nghi thức. */
   stats: string;
+  catalogHref: string;
   zaloUrl: string;
   phone: string;
   phoneHref: string;
 }
 
 /** Phần đầu trang: ảnh lễ cưới + tiêu đề + liên hệ nhanh. */
-export function MusicHero({ eyebrow, heading, highlight, intro, image, stats, zaloUrl, phone, phoneHref }: Props) {
+export function MusicHero({ eyebrow, heading, highlight, intro, image, stats, catalogHref, zaloUrl, phone, phoneHref }: Props) {
   return (
     <header className={styles.hero}>
       <div className={styles.media}>
@@ -38,10 +40,11 @@ export function MusicHero({ eyebrow, heading, highlight, intro, image, stats, za
           {heading} <em>{highlight}</em>
         </h1>
         <p className={styles.intro}>{intro}</p>
-        <p className={styles.stats}>
+        <a className={styles.cta} href={catalogHref}>
           <MusicIcon name="note" className={styles.icon} />
-          {stats}
-        </p>
+          {vn('Xem')} {stats}
+          <MusicIcon name="arrowDown" className={styles.icon} />
+        </a>
         <div className={styles.meta}>
           <a className={styles.pill} href={zaloUrl} target="_blank" rel="noopener noreferrer">
             <MusicIcon name="chat" className={styles.icon} />

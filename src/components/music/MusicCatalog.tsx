@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { MusicCeremony } from '@/types/profile';
 import type { TrackEntry } from '@/types/music';
-import { fold } from '@/lib/music';
+import { fold, plain } from '@/lib/music';
 import { vn } from '@/lib/typography';
 import { MusicIcon } from './MusicIcon';
 import { TrackList } from './TrackList';
@@ -65,7 +65,7 @@ export function MusicCatalog({ ceremonies, entries, currentId, playing, favorite
   };
 
   return (
-    <section className={styles.card} aria-labelledby="catalog-heading">
+    <section id="danh-muc" className={styles.card} aria-labelledby="catalog-heading">
       <div className={styles.toolbar}>
         <h2 id="catalog-heading" className={styles.heading}>
           {vn('Danh mục theo nghi thức')}
@@ -111,6 +111,7 @@ export function MusicCatalog({ ceremonies, entries, currentId, playing, favorite
               className={`${styles.folder} ${on ? styles.folderOn : ''}`}
               onClick={() => openFolder(c.id)}
               aria-pressed={on}
+              title={plain(c.title)}
             >
               <span className={styles.code}>{code(i)}</span>
               <span className={styles.folderText}>

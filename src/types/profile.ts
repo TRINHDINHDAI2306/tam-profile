@@ -175,8 +175,6 @@ export interface MusicCeremony {
   title: string;
   description: string;
   tracks: MusicTrack[];
-  /** Ảnh bìa riêng trên trình phát (bỏ trống thì dùng ảnh bìa chung). */
-  cover?: ImageAsset;
 }
 
 export interface MusicPage {
@@ -188,7 +186,7 @@ export interface MusicPage {
   intro: string;
   /** Ảnh lớn ở phần đầu trang. */
   heroImage: ImageAsset;
-  /** Ảnh bìa chung trên trình phát. */
+  /** Ảnh trên trình phát khi chưa chọn bài (khi phát sẽ hiện bìa có tên nghi thức). */
   cover: ImageAsset;
   /** Nhạc phát lúc đón khách: bài có sẵn để nghe thử + ô cho khách tự ghi bài muốn phát. */
   welcome: MusicCeremony;

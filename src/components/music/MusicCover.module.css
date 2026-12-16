@@ -1,0 +1,127 @@
+/* Bìa đĩa: nền mận, viền vàng đôi, hoa loa kèn nét vàng. Cỡ chữ theo bề rộng bìa (cqw). */
+.cover {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  overflow: hidden;
+  background: radial-gradient(90% 70% at 50% 38%, var(--c-rose-deep) 0%, var(--c-plum) 72%);
+  color: var(--c-gold);
+}
+
+.cover::before,
+.cover::after {
+  content: '';
+  position: absolute;
+  border: 1px solid var(--c-gold);
+  pointer-events: none;
+}
+
+.cover::before {
+  inset: 9px;
+  border-radius: 9px;
+  opacity: 0.55;
+}
+
+.cover::after {
+  inset: 13px;
+  border-radius: 6px;
+  opacity: 0.22;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8.5cqw 8cqw 8cqw;
+  text-align: center;
+}
+
+.brand {
+  margin-right: -0.32em;
+  font-size: max(9px, 3.75cqw);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 2cqw 0 1.5cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 90%;
+  transition: transform 1.2s var(--ease);
+}
+
+.soft {
+  stroke-opacity: 0.45;
+}
+
+.spadix {
+  stroke-width: 2.4;
+}
+
+.dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.title {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 8.4cqw;
+  line-height: 1.15;
+  color: var(--c-surface);
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2.5cqw;
+  font-size: max(8.5px, 3.5cqw);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.caption::before,
+.caption::after {
+  content: '';
+  width: 7.5cqw;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Đang phát: hoa "thở" nhẹ */
+.playing .art {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playing .art {
+    animation: none;
+  }
+}

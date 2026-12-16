@@ -4,6 +4,7 @@ import type { TrackEntry } from '@/types/music';
 import type { AudioPlayer } from '@/hooks/useAudioPlayer';
 import { formatTime } from '@/lib/music';
 import { vn } from '@/lib/typography';
+import { MusicCover } from './MusicCover';
 import { MusicIcon } from './MusicIcon';
 import styles from './MusicPlayer.module.css';
 
@@ -12,6 +13,7 @@ interface Props {
   /** Số thứ tự nghi thức của bài đang phát, ví dụ '02' ('' với nhạc đón khách). */
   code: string;
   player: AudioPlayer;
+  /** Ảnh hiện khi chưa chọn bài. */
   cover: ImageAsset;
   favorite: boolean;
   onFavorite: () => void;
@@ -46,20 +48,18 @@ export const MusicPlayer = forwardRef<HTMLElement, Props>(function MusicPlayer(
       </p>
 
       <div className={`${styles.frame} ${isVideo ? styles.frameVideo : ''}`}>
-        <div className={`${styles.art} ${playing && !isVideo ? styles.artPlaying : ''}`}>
+        <div className={styles.art}>
           {/* Trình phát YouTube (video chính thức) – chỉ hiện khi bài đang chọn là bài YouTube */}
           <div ref={player.youtubeHost} className={styles.video} aria-hidden={!isVideo} />
-          <img
-            src={cover.src}
-            alt={cover.alt}
-            style={{ objectPosition: cover.position } as CSSProperties}
-            width={640}
-            height={640}
-            decoding="async"
-          />
-          <span className={styles.chip}>
-            {entry ? `${code ? `${code} · ` : ''}${entry.groupTitle}` : vn('Nhạc cưới nghe thử')}
-          </span>
+          {entry ? (
+            <MusicCover
+              title={entry.groupTitle}
+              caption={code ? vn(`Nghi thức ${code}`) : vn('Tuyển chọn')}
+              playing={playing && !isVideo}
+            />
+          ) : (
+            <img className={styles.photo} src={cover.src} alt={cover.alt} width={640} height={640} decoding="async" />
+          )}
           <span className={`${styles.eq} ${playing ? styles.eqOn : ''}`} aria-hidden="true">
             <span />
             <span />

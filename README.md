@@ -34,7 +34,8 @@ Mọi chữ, ảnh, số điện thoại, Zalo… nằm trong **một file**: `s
 
 Trang riêng (cùng tên miền) để khách nghe thử nhạc theo từng nghi thức cưới, thả tim bài ưng ý và gửi danh sách qua Zalo
 (cùng cách với form đặt lịch). Mã nguồn: `nhac/index.html` → `src/music.tsx` → `src/components/music/`.
-Ảnh bìa trình phát: `public/images/music/` (cắt từ ảnh Lễ thành hôn).
+Khung trình phát: chưa chọn bài thì hiện ảnh `music.cover` (`public/images/music/`); đang phát thì hiện bìa vẽ bằng SVG
+(`MusicCover`) tự đổi theo tên nghi thức.
 
 Nhạc mẫu hiện có là bản thu không lời **phạm vi công cộng / Creative Commons** lấy từ Wikimedia Commons
 (Kevin MacLeod, Chopin, Debussy, Bach…). Nguồn và giấy phép từng bài hiện ở mục "Nguồn bản thu" cuối trang – bắt buộc giữ

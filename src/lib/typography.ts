@@ -63,6 +63,9 @@ const WORDS = [
   'trách nhiệm', 'có mặt', 'nghiên cứu', 'kỹ lưỡng', 'thông tin', 'hàng đầu', 'điểm tựa', 'tin cậy',
   'liên hệ', 'sớm nhất', 'trên đài', 'phô trương', 'yêu thương', 'an lành', 'miền ký ức',
   'ống kính', 'giới thiệu', 'lời ngỏ', 'triết lý', 'làm nghề', 'ngôn từ', 'hình ảnh', 'đặt lịch', 'liên hệ nhanh',
+  // Trang nhạc cưới
+  'cô dâu', 'chú rể', 'lễ đường', 'ba mẹ', 'trao nhẫn', 'rót rượu', 'nâng ly', 'khai tiệc', 'cắt bánh', 'đón khách',
+  'nghi thức', 'nghe thử', 'bản nhạc', 'thả tim',
 ];
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

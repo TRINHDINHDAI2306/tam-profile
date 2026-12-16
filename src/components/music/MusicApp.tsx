@@ -64,7 +64,6 @@ export default function MusicApp() {
   const chosen = useMemo(() => ENTRIES.filter((e) => favorites.has(e.track.id)), [favorites]);
   const chosenGroups = useMemo(() => new Set(chosen.map((c) => c.groupId)).size, [chosen]);
   const current = currentId ? (BY_ID.get(currentId) ?? null) : null;
-  const cover = (current && GROUPS.find((g) => g.id === current.groupId)?.cover) || music.cover;
 
   // Thanh phát nhỏ chỉ hiện khi trình phát lớn đã cuộn khỏi màn hình.
   useEffect(() => {
@@ -166,6 +165,7 @@ export default function MusicApp() {
         intro={music.intro}
         image={music.heroImage}
         stats={vn(`${music.ceremonies.length} nghi thức · ${UNIQUE_TRACKS} bản nhạc`)}
+        catalogHref="#danh-muc"
         zaloUrl={zaloChatUrl()}
         phone={contact.phone}
         phoneHref={`tel:${contact.zalo}`}
@@ -179,7 +179,7 @@ export default function MusicApp() {
               entry={current}
               code={current ? codeOf(current.groupId) : ''}
               player={player}
-              cover={cover}
+              cover={music.cover}
               favorite={!!currentId && favorites.has(currentId)}
               onFavorite={() => currentId && toggleFavorite(currentId)}
               onPrev={prev}

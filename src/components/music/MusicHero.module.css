@@ -10,7 +10,7 @@
 
 .media {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
 }
 
@@ -75,17 +75,26 @@
   color: var(--c-text);
 }
 
-.stats {
-  display: inline-flex;
+.cta {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 16px;
-  padding: 6px 12px;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  margin-top: 18px;
+  padding: 0 20px;
   border-radius: var(--radius-pill);
-  background: var(--c-rose-soft);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  color: var(--c-rose-deep);
+  background: var(--grad-rose);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--c-surface);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+}
+
+.cta:active {
+  transform: scale(0.98);
 }
 
 .meta {
@@ -161,6 +170,14 @@ a.pill:hover {
 
   .pill {
     padding: 0 18px;
+  }
+
+  .cta {
+    display: inline-flex;
+  }
+
+  .cta:hover {
+    box-shadow: var(--shadow-lg);
   }
 }
 

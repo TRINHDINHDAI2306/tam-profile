@@ -128,10 +128,12 @@
 }
 
 .title {
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   font-size: 0.95rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-weight: 500;
   color: var(--c-plum);
 }
@@ -238,6 +240,12 @@
 }
 
 @media (min-width: 640px) {
+  .title {
+    display: block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
   .tag {
     display: inline;
   }
